@@ -2,7 +2,7 @@
 # ============================================================
 #  PDF 批量加水印 · macOS 打包脚本
 #  在 Mac 上（或 GitHub Actions 云 Mac）跑一次，生成
-#  dist/PDF批量加水印.app —— 把这个 .app 发给同事，双击即用、
+#  dist/PDF批量加水印.app —— 把这个 .app 发给朋友，双击即用、
 #  不联网、无需安装 Python（界面走系统自带的 WebKit，不需要 WebView2）。
 #
 #  用法：
@@ -39,5 +39,5 @@ pyinstaller --noconfirm --windowed \
 
 echo "== 3/3 完成 =="
 echo "产物：dist/PDF批量加水印.app"
-echo "分发：右键该 .app -> 压缩，把 zip 发给同事；同事解压后双击即可。"
+echo "分发：右键该 .app -> 压缩，把 zip 发给朋友；对方解压后双击即可。"
 echo "（首次打开若被「无法验证开发者」拦住：右键 .app -> 打开，或在终端跑 xattr -cr 后双击）"

@@ -58,10 +58,10 @@ VSVersionInfo(
 # ---- 只改这里 ----
 FIELDS = {
     "@COMPANY@":   "©HB",
-    "@DESC@":      "PDF 批量加水印 · 课件版权保护工具",
-    "@VER@":       "1.1",
-    "@VER_TUPLE@": "1, 1, 0, 0",
-    "@COPY@":      "Copyright © 2026 HongBing. All rights reserved.",
+    "@DESC@":      "PDF 批量加水印 · 离线水印工具",
+    "@VER@":       "1.2",
+    "@VER_TUPLE@": "1, 2, 0, 0",
+    "@COPY@":      "Copyright (c) 2026 HongBing. MIT License.",
     "@ORIG@":      "PDF批量加水印.exe",
     "@PROD@":      "PDF 批量加水印",
 }

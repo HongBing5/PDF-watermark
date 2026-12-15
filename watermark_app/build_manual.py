@@ -118,7 +118,7 @@ def footer(canvas, doc):
     canvas.setFont("msyh", 8.5)
     canvas.setFillColor(GREY)
     canvas.drawString(18 * mm, 10.5 * mm,
-                      "PDF 批量加水印 v1.0.0.0  ·  Design by HongBing  ·  ©HB 2026")
+                      "PDF 批量加水印 v1.2  ·  Design by HongBing  ·  MIT License")
     canvas.drawRightString(A4[0] - 18 * mm, 10.5 * mm, "第 %d 页" % doc.page)
     canvas.restoreState()
 
@@ -132,8 +132,8 @@ def build():
 
     # 标题卡
     card = Table([[Paragraph("PDF 批量加水印", title_big)],
-                  [Paragraph("使用说明  ·  课件 PDF 版权水印工具", title_sub)],
-                  [Paragraph("©向上少年  |  侵权必究", title_sub)]],
+                  [Paragraph("使用说明  ·  离线 PDF 文字水印工具", title_sub)],
+                  [Paragraph("自定义文字  ·  批量处理  ·  本地运行", title_sub)]],
                  colWidths=[W])
     card.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), PURPLE),
@@ -148,15 +148,16 @@ def build():
     ]))
     el.append(card)
     el.append(Spacer(1, 8))
-    el.append(P("本工具给 PDF 课件批量平铺版权水印，不修改、不删除原文件，三步即可上手。",
+    el.append(P("本工具给 PDF 批量添加自定义文字水印。文件只在本机处理，不修改、不删除、不覆盖原文件，三步即可上手。",
                 intro))
 
     # 一、三步上手
     el.append(section_title("一、三步上手"))
     el += steps([
         (1, [P("双击  PDF批量加水印.exe", step_t),
-             P("第一次打开会弹蓝色「Windows 已保护你的电脑」，点【更多信息】→【仍要运行】"
-               "（程序没有数字签名，不是病毒）。首次启动要解压几秒，请稍等。", body)]),
+             P("Windows 10 / 11 双击即用，无需安装 Python。第一次打开若弹出「Windows 已保护你的电脑」，"
+               "点【更多信息】→【仍要运行】；程序没有数字签名，这是正常提示。首次启动要解压几秒，请稍等。", body),
+             P("macOS 用户请下载 macOS 压缩包，解压后双击 App；首次打开请右键 App →【打开】。", body)]),
         (2, [P("添加 PDF", step_t),
              P("· 点【PDF文件】—— 可多选，一次挑几个", body_ind),
              P("· 点【整个文件夹】—— 一整批全加进来", body_ind),
@@ -173,27 +174,29 @@ def build():
     el.append(Spacer(1, 4))
     el.append(P("想改命名，就改「水印参数」里【输出文件名】那个输入框：输什么，就直接拼在源文件名后面。", body))
     el.append(box([
-        "_带水印_20260928     →   第1课_带水印_20260928.pdf",
+        "_版权水印_20261215   →   第1课_版权水印_20261215.pdf",
         "_已盖章              →   第1课_已盖章.pdf",
-        "（清空）             →   第1课.pdf",
+        "（留空）             →   自动用 _带水印，不会覆盖原文件",
     ], LAV))
     el.append(Spacer(1, 4))
     el += bullets([
-        "界面底部有一行提示，会实时写出「第1课.pdf 最终会变成什么」。",
-        "原文件不会被修改，也不会被删除，放心用。",
+        "界面底部有一行提示，会实时写出最终文件名。",
+        "原文件不会被修改、删除或覆盖，放心用。",
         "已经生成过的成品再选一次会自动跳过，不会重复叠加。",
+        "取消勾选的文件显示「未选」，不会被处理。",
     ])
 
     # 三、四个内置预设
     el.append(section_title("三、四个内置预设（一般直接选就行）"))
     el += bullets([
-        "课件通用 · 浮雕双色 —— 最常用，深浅背景都看得见",
-        "大页面 1440×810 · 浮雕 —— 页面更大的课件",
-        "深米色背景 · 普通浅灰",
-        "浅米色古风 · 普通深灰",
+        "通用 · 浮雕双色 —— 最常用，深浅背景都看得见",
+        "大页面 1440×810 · 浮雕 —— 页面更大的 PDF",
+        "浅色背景 · 普通浅灰 —— 低调、干扰小",
+        "古风浅底 · 普通深灰 —— 浅色背景上的清晰灰字",
     ])
     el.append(Spacer(1, 3))
-    el.append(P("想改水印文字 / 字号 / 角度 / 疏密 / 深浅：在「水印参数」里调，右侧预览会跟着实时更新；"
+    el.append(P("默认文字是「©HongBing｜保留所有权利」，请把它改成你自己的姓名、机构或版权声明。"
+                "想改字号 / 角度 / 疏密 / 深浅：在「水印参数」里调，右侧预览会跟着实时更新；"
                 "调好了点下拉框右边的【软盘图标】存成自己的预设（起个名即可）。自己的预设可以用旁边的"
                 "【垃圾桶图标】删掉；四个内置的删不掉（垃圾桶图标是灰的）。", body))
     el.append(Spacer(1, 3))
@@ -208,11 +211,20 @@ def build():
         "处理大批量时别关窗口，等进度走完。",
     ], TIPBG, bullet_tip))
 
-    # 五、电脑要求
-    el.append(section_title("五、电脑要求"))
+    # 五、隐私与数据
+    el.append(section_title("五、隐私与数据"))
     el += bullets([
-        "Windows 10 / 11",
-        "需要 WebView2 运行时（Win11 和较新的 Win10 都自带）。",
+        "PDF 只在本机读取和写入，不会上传到任何服务器。",
+        "不需要登录，不采集个人信息，没有广告，也没有使用行为遥测。",
+        "启动后只会向 GitHub 查询一次公开版本信息，用于显示新版本提示；查询内容不包含你的文件。",
+        "自定义预设与主题偏好只保存在本机。",
+    ])
+
+    # 六、电脑要求
+    el.append(section_title("六、电脑要求"))
+    el += bullets([
+        "Windows 10 / 11，双击 exe 即用；需要 WebView2 运行时（Win11 和较新的 Win10 都自带）。",
+        "macOS 12 及以上、Apple 芯片（M 系列），解压 zip 后用 App。",
         "万一打开是一整片空白：去微软官网搜索「Microsoft Edge WebView2 Runtime」下载安装，"
         "装完不用重启电脑，再打开本程序即可。",
     ])

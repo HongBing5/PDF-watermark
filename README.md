@@ -1,103 +1,181 @@
 # PDF 批量加水印
 
-给 PDF 课件批量打「©向上少年｜侵权必究」水印的桌面小工具。
-**Windows 双击 `PDF批量加水印.exe` 即用，macOS 双击 `.app` 即用，不联网、无需装 Python。**
+**一个离线可用的 PDF 文字水印桌面工具。**
 
-> 👉 **普通使用者**请看仓库里的 **`PDF批量加水印·使用说明.pdf`**（面向使用者的说明书）。
-> 本文件是**开发者/维护者**视角，记录怎么改代码、怎么重新打包、怎么发版。
+给 PDF 批量加上你自己的水印：输入任意文字，调整字号、角度、疏密与透明度，右侧实时预览，确认后一次处理整个文件夹。Windows 双击 exe 即用，macOS 解压后双击 App 即用；不需要安装 Python，不需要联网，也不会上传你的 PDF。
+
+[下载最新版](https://github.com/HongBing5/PDF-watermark/releases/latest) · [使用说明 PDF](PDF批量加水印·使用说明.pdf) · [问题反馈](https://github.com/HongBing5/PDF-watermark/issues)
+
+当前版本：**v1.2**
 
 ---
 
-## 目录结构
+## 一、它解决什么问题
 
+给 PDF 加版权水印，常见做法是打开专业软件、逐页插入文本框，再导出保存。文件少时还能应付，几十份课件或资料就要重复劳动；在线工具虽然方便，却要求上传文件，存在隐私和等待时间问题。
+
+这个工具把流程压缩为四步：
+
+1. 选择 PDF 文件或整个文件夹；
+2. 输入你自己的水印文字；
+3. 在实时预览里调整到满意；
+4. 点击“开始处理”，成品自动生成在原文件旁边。
+
+整个过程在本机完成。原文件不会被修改、删除或覆盖，输出文件默认在文件名后追加 `_带水印`。
+
+![PDF 批量加水印界面](docs/screenshot.png)
+
+---
+
+## 二、主要功能
+
+### 水印完全由你定义
+
+- 支持任意中文、英文和常用符号，例如姓名、机构名、版权声明、日期或内部编号。
+- 默认文字为 `©HongBing｜保留所有权利`，打开后可直接改成你自己的内容。
+- 可调字号、倾斜角度、水平间距、垂直间距、透明度与灰度。
+
+### 两种水印模式
+
+- **浮雕双色**：白字配深色描边，浅色页和深色照片上都能看清，适合复杂页面。
+- **普通浅灰**：低调、干扰小，适合浅色背景和正式文档。
+
+### 批量处理与实时预览
+
+- 一次选择多个 PDF，或直接拖入整个文件夹。
+- 可勾选只处理其中几份；取消勾选后计数、标签和“开始处理”状态会同步更新。
+- 处理前可逐页预览真实页面效果，支持上一页、下一页和 1:1 原尺寸查看。
+
+### 预设与主题
+
+- 内置四套常用参数，覆盖普通页面、大页面、浅色背景和古风浅底。
+- 调好参数后可保存为自己的预设；每个主题也可按喜好切换。
+- 自定义预设保存在本机，不随水印参数混在一起。
+
+### 安全输出
+
+- 默认输出为 `原文件名_带水印.pdf`，与源文件放在同一目录。
+- 输出后缀留空时会安全回退为 `_带水印`，不会覆盖原文件。
+- 重复选择已生成的成品会自动跳过，避免水印层层叠加。
+
+### 跨平台、免安装
+
+- Windows 10/11：下载 exe，双击运行。
+- macOS（Apple 芯片 M 系列）：下载 zip，解压后用 App。
+- 中文字体已打包进程序，不依赖系统字体。
+
+---
+
+## 三、下载与安装
+
+打开 [Releases 页面](https://github.com/HongBing5/PDF-watermark/releases/latest)，按系统下载最新版本。
+
+| 系统 | 下载文件 | 安装方式 |
+|---|---|---|
+| Windows 10/11 | `PDF批量加水印.exe` | 双击即用，无需安装 |
+| macOS（Apple 芯片） | `PDF批量加水印-macOS.zip` | 解压后双击 App |
+
+首次运行时，系统可能提示软件来自未知开发者：
+
+- **Windows**：点“更多信息” → “仍要运行”。
+- **macOS**：右键点击 App → “打开”，确认一次后即可正常双击启动。
+
+程序未做代码签名，这是正常的系统提示，不代表文件损坏。
+
+---
+
+## 四、快速上手
+
+1. 打开程序。界面默认不预置任何文件。
+2. 点击“PDF 文件”选择多个文件，点击“整个文件夹”批量导入，或直接把文件/文件夹拖进窗口。
+3. 在“水印文字”里输入你自己的内容，并选择“浮雕双色”或“普通浅灰”。
+4. 观察右侧实时预览，按需调整参数。
+5. 确认“输出文件名”后缀，例如 `_带水印` 或 `_版权水印_20261215`。
+6. 点击“开始处理”。进度完成后，成品位于源文件同一目录。
+
+示例：
+
+```text
+课件.pdf  →  课件_带水印.pdf
 ```
-文档添加水印/
-├── PDF批量加水印.exe            ← 图形版成品（双击即用，可单独发给同事；gitignore 不入库）
-├── PDF批量加水印·使用说明.pdf   ← 给使用者看的说明书（由 watermark_app/build_manual.py 生成）
-├── pdf_watermark.py             ← ★核心：加水印 CLI。被 exe 通过 --add-data 打进包，
-│                                     GUI 与 exe 共用同一个 build_output_path，改它两边一起变
-├── pptx_to_pdf.ps1              ← 源文件是 PPTX 时，先转成 PDF 再用 exe 处理
-├── presets.json                 ← 用户本地预设（运行时数据，gitignore 不入库）
-├── watermark_app/               ← ★GUI 源码 + 构建脚本
-│   ├── app_main.py              ← pywebview 入口（Python 后端）
-│   ├── ui.html                  ← HTML 界面（含四套主题、新版本提示徽标）
-│   ├── app.ico                  ← 程序图标（build_icon.py 生成，gitignore）
-│   ├── theme_*.svg              ← 四套主题图标（麦当劳/雪碧/奥利奥/马卡龙）
-│   ├── build.bat                ← Windows：重新打包成根目录 exe（清场→重建图标→打包→复制→自检）
-│   ├── preview.bat              ← Windows：用 venv 跑源码预览界面（改完即时看，关窗即结束）
-│   ├── build_mac.sh             ← macOS：bash 打包出 dist/PDF批量加水印.app
-│   ├── build_icon.py            ← 生成 app.ico（印章风「印」字，含 Win/Mac 中文字体兜底）
-│   ├── build_icons.py           ← 内联主题 SVG 成雪碧图
-│   ├── build_version.py         ← 生成 Windows 版本信息资源 version_info.txt（@VER@ 在此）
-│   ├── build_manual.py          ← 生成上面的 PDF 说明书
-│   ├── build_bat.py             ← 生成 build.bat / preview.bat（GBK+CRLF，防中文乱码）
-│   ├── check_*.py               ← 验收脚本（UI 状态机 / 对比度 / CDP / CLI 逐像素比对）
-│   └── version_info.txt         ← build_version.py 产物（gitignore）
-├── .github/workflows/release.yml ← 打 tag 自动云端构建 .exe + .app 并发布 Release
-└── .gitignore
-```
+
+取消某个文件的勾选后，该文件会显示“未选”，底部计数同步变为“已选 0 · 0 个待处理”，“开始处理”按钮也会禁用。只有勾选的文件会被处理。
 
 ---
 
-## 本地开发 / 构建
+## 五、参数说明
 
-### Windows
-- **预览界面**（改完 ui.html 想即时看）：双击 `watermark_app\preview.bat`
-  —— 用本机 venv 跑源码，读最新 ui.html，关窗即结束，不生成任何产物。
-- **重新打包 exe**：双击 `watermark_app\build.bat`
-  —— 清掉残留进程 → 重建图标/雪碧图 → PyInstaller 打包 → 复制到根目录 → 自检。
-- 打包用的 venv：`...\envs\wmapp\Scripts\python.exe`（依赖 pymupdf/pillow/pywebview/pythonnet/clr_loader/pyinstaller）。
-
-### macOS（或 GitHub 云 Mac）
-- `bash watermark_app/build_mac.sh` → 产出 `dist/PDF批量加水印.app`。
-
----
-
-## ☑ 发版标准动作（关键，务必照做）
-
-> 这是本项目最容易踩坑的一步，单独列出来。**改界面/算法后，本地先 preview 确认，再走下面流程。**
-
-版本号采用 **两段式 `v主.次`**（如 `v1.0`、`v1.1`、`v2.0`）。本应用已稳定，迭代不频繁，不需要四段补丁号。
-
-```bash
-# 1) 改版本号（两处必须一致）
-#    - watermark_app/ui.html  的  const APP_VER = "1.0";
-#    - watermark_app/build_version.py 的  "@VER@": "1.0"
-#    （Windows 文件属性里的版本号仍是内部 4 段元组 @VER_TUPLE@ = "1, 0, 0, 0"，不用动）
-
-# 2) 提交并推到 main
-git add -A && git commit -m "发版 v1.1" && git push origin main
-
-# 3) 旧 tag 先删，再把新 tag 指向「含最新 .github/workflows 的提交」
-git tag -d v1.1;  git push origin :refs/tags/v1.1
-git tag v1.1  &&  git push origin v1.1
-```
-
-→ 云上 `release.yml` 自动构建 Windows `.exe` + macOS `.app`，上传到同名 **GitHub Release**。
-同事去 Release 下载即双击即用。
-
-⚠️ **tag 必须指向最新提交**：GitHub 跑的是「被推送那个 tag」里的 workflow 文件。
-指向旧提交 → 跑的还是旧 workflow（曾经因此白等一轮）。所以顺序永远是：先 `push main`，再挪 tag。
-
-⚠️ **本机推 GitHub 走 Clash 代理** `127.0.0.1:7897`（本仓库已设 local proxy，别删）：
-直连 `github.com:443` 时通时断，Clash 没开时 `git push` 会 `schannel: handshake failed` / 21s 超时。
-换机器/网络需重设 `git config http(s).proxy`。
+| 参数 | 作用 | 建议 |
+|---|---|---|
+| 水印文字 | 平铺在每页上的内容 | 尽量简洁，避免过长 |
+| 字号 | 控制水印文字大小 | 普通 A4/PPT 页面 18 pt 起 |
+| 倾斜角度 | 控制文字倾斜 | 30° 最常见 |
+| 水平/垂直间距 | 控制水印疏密 | 页面面积变大时适当增加 |
+| 白字/描边透明度 | 浮雕模式的明暗强度 | 浅底看不清时提高白字透明度 |
+| 描边灰度/粗细 | 浮雕描边的颜色与厚度 | 浅底出现明显黑网时降低描边透明度 |
+| 普通透明度/灰度 | 普通模式的水印深浅 | 背景越浅，灰度可越深 |
+| 输出文件名 | 追加在原文件名之后 | 留空会自动使用 `_带水印` |
 
 ---
 
-## 新版本提示（界面里的小徽标）
+## 六、隐私与数据
 
-`ui.html` 头部「Design by HongBing」旁有个会闪烁的「● 新版本 X.X」徽标。
-启动 3 秒后 `fetch api.github.com/repos/{UPDATE_REPO}/releases/latest`，
-把线上 `tag_name` 和本地 `APP_VER` 逐段比较，**只有线上严格大于本地**才点亮，
-点它用系统浏览器打开 Release 下载页。无网络/还没发版/触发限流都静默，不影响使用。
-（版本号相等时不会误报「有新版本」）
+- PDF 文件只在本机读取和写入，不会上传到任何服务器。
+- 不需要登录，不收集个人信息，没有广告，也没有使用行为遥测。
+- 水印渲染和文件中文字体都在程序内完成，核心功能可完全离线使用。
+- 启动约 3 秒后会向 GitHub Releases 发起一次公开的版本检查，仅用于点亮“新版本”提示；请求不包含你的文件或预设。网络不可用时自动静默跳过，不影响处理。
+- 自定义预设和主题偏好保存在本机；预设文件位于程序同级的 `presets.json`，主题偏好保存在浏览器本地存储。
 
 ---
 
-## 分发与已知限制
+## 七、常见问题
 
-- 把 `PDF批量加水印.exe`（Win）/ `PDF批量加水印-macOS.zip` 解压出的 `.app`（Mac）发给同事即可。
-- 未签名的 exe / app 首次打开会被 **SmartScreen / Gatekeeper** 拦，属正常：
-  Windows 点「更多信息 → 仍要运行」；Mac 右键 `.app` → 打开，或终端 `xattr -cr` 后双击。
-- 水印算法、输出命名（`_带水印` 后缀）的取舍见 `pdf_watermark.py` 与项目 memory。
+### 支持 Word、PPT 或图片吗？
+
+当前只处理 PDF。请先把 Word/PPT 另存为 PDF，再导入本工具。
+
+### 会覆盖原文件吗？
+
+不会。输出文件默认添加 `_带水印` 后缀；即使把后缀输入框清空，程序也会自动回退到 `_带水印`，避免覆盖原文件。
+
+### 勾选后取消，为什么没有文件被处理？
+
+这是设计行为。只有勾选的文件会被处理；取消勾选后，计数和按钮状态都会同步更新。重新勾选需要的文件即可。
+
+### 打开后是白屏怎么办？
+
+Windows 需要 WebView2 运行时。较新的 Windows 10/11 通常已自带；如果没有，请安装 Microsoft Edge WebView2 Runtime 后重新打开。
+
+### 水印文字显示成方框怎么办？
+
+程序已打包微软雅黑字体，正常不会出现方框。如果手动修改了字体配置，请改回打包字体或使用系统支持中文的字体。
+
+### 大批量处理很慢吗？
+
+处理速度取决于 PDF 页数和文件大小。建议先用 1 个文件预览确认，再整批运行；处理过程中请保持窗口打开。
+
+### macOS Intel 芯片可以用吗？
+
+当前只提供 Apple 芯片（M 系列）版本。Intel Mac 暂时没有覆盖，可在 Issues 中反馈需求。
+
+### 如何反馈问题或建议？
+
+请到 [GitHub Issues](https://github.com/HongBing5/PDF-watermark/issues) 提交问题描述、系统版本和复现步骤。
+
+---
+
+## 八、开发者资料
+
+源码构建、版本号修改、GitHub Actions 发版流程、已知构建坑位，见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
+
+版本变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+---
+
+## 九、许可与支持
+
+本项目采用 [MIT License](LICENSE)，可自由使用、修改和分发，商业用途亦允许，只需保留版权与许可声明。
+
+如果这个项目对你有帮助，欢迎在 [爱发电](https://ifdian.net/a/hongbing5) 随手支持一下，也欢迎在 GitHub 上反馈问题或分享使用效果。
+
+项目地址：[HongBing5/PDF-watermark](https://github.com/HongBing5/PDF-watermark)

@@ -22,6 +22,9 @@ function snap(tag){
     theme: document.documentElement.dataset.theme,
     dots: document.querySelectorAll(".dot").length,
     files: FILES.length,
+    selected: FILES.filter(function(f){ return f.sel; }).length,
+    tags: Array.prototype.map.call(document.querySelectorAll("#fileList .tag"),
+                                   function(x){ return x.textContent; }),
     count: $("fCount").textContent,
     selAllDisabled: $("btnSelAll").disabled,
     goDisabled: $("go").disabled,
@@ -46,6 +49,10 @@ OUT.push(snap("初始"));
 window.setFiles([{nm:"a.pdf",pg:3,done:false,path:"C:/x/a.pdf"},
                  {nm:"b.pdf",pg:5,done:true, path:"C:/x/b.pdf"}]);
 OUT.push(snap("载入2个文件"));
+FILES[0].sel = false; renderFiles();
+OUT.push(snap("取消勾选1个"));
+FILES.forEach(function(f){ f.sel = false; }); renderFiles();
+OUT.push(snap("全部取消勾选"));
 custom.push({name:"我的预设A", emboss:true, text:"t", fs:18, rot:30, gx:130, gy:95,
              la:0.2, da:0.12, sd:22, dc:25, al:0.1, gr:191, sfx:"_带水印"});
 refreshSelect("c0");
@@ -71,7 +78,7 @@ OUT.push(snap("后缀=默认"));
 setVal("sfx", "_带水印_20260928", "input");
 OUT.push(snap("后缀=带日期"));
 setVal("sfx", "", "input");
-OUT.push(snap("后缀=空(应原名)"));
+OUT.push(snap("后缀=空(安全回退)"));
 document.title = "PROBE" + JSON.stringify(OUT);
 </script>
 """

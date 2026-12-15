@@ -18,3 +18,10 @@ watermark_app/_icon_preview.png
 
 # ===== 运行时用户数据（本地预设，不入库） =====
 presets.json
+
+# ===== Python / 验收过程产物 =====
+__pycache__/
+*.py[cod]
+watermark_app/_parity/
+watermark_app/_verify/
+watermark_app/_probe_state.html

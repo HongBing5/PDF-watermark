@@ -49,7 +49,7 @@ def make_dropdir():
 
 make_dropdir()
 
-PARAMS = dict(text="©向上少年|侵权必究", font_size=18, rotate=30, alpha=0.10, grey=191,
+PARAMS = dict(text="©HongBing｜保留所有权利", font_size=18, rotate=30, alpha=0.10, grey=191,
               gap_x=130, gap_y=95, suffix="_带水印", emboss=True, light_color=255,
               light_alpha=0.20, dark_color=25, dark_alpha=0.12, stroke_div=22)
 
@@ -171,6 +171,19 @@ try:
         if d:
             open(os.path.join(OUTDIR, "ui_real_files.png"), "wb").write(base64.b64decode(d))
             print("[6] 载入文件后界面截图:", os.path.join(OUTDIR, "ui_real_files.png"))
+
+        # [6b] 回归：取消勾选后，「待处理」必须归零，开始按钮应禁用
+        expr = ("(function(){FILES[0].sel=false; renderFiles();"
+                "return JSON.stringify({count:$('fCount').textContent,"
+                "log:$('log').textContent,goDisabled:$('go').disabled,"
+                "tag:document.querySelector('#fileList .tag').textContent});})()")
+        v, _e = evaluate(ws, expr)
+        info6b = json.loads(v) if v else {}
+        print("[6b] 取消勾选后:", info6b)
+        ok = ok and info6b.get("goDisabled") is True \
+            and "已选 0" in (info6b.get("count") or "") \
+            and "0 个待处理" in (info6b.get("log") or "") \
+            and info6b.get("tag") == "未选"
 
         # ---- [7] 拖拽：先用 CDP 合成一次真实 drop（能成就走完整链路） ----
         evaluate(ws, "window.setFiles([]); 'ok'")

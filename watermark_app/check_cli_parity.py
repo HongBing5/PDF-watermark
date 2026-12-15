@@ -13,7 +13,7 @@ WM_PY = os.path.join(os.path.dirname(BASE), "pdf_watermark.py")
 PORT = 9334
 WORK = os.path.join(BASE, "_parity")
 
-PARAMS = dict(text="©向上少年|侵权必究", font_size=18, rotate=30, alpha=0.10, grey=191,
+PARAMS = dict(text="©HongBing｜保留所有权利", font_size=18, rotate=30, alpha=0.10, grey=191,
               gap_x=130, gap_y=95, suffix="_带水印", emboss=True, light_color=255,
               light_alpha=0.20, dark_color=25, dark_alpha=0.12, stroke_div=22)
 

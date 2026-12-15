@@ -2,7 +2,7 @@
 PDF 平铺文字水印工具（通用版）
 
 用法:
-  # 单个文件（默认参数：©向上少年|侵权必究 / 18pt / 30° / 透明度0.10）
+  # 单个文件（默认参数：©HongBing｜保留所有权利 / 18pt / 30° / 透明度0.10）
   python pdf_watermark.py 课件.pdf
 
   # 多个文件
@@ -12,7 +12,7 @@ PDF 平铺文字水印工具（通用版）
   python pdf_watermark.py --dir "C:\\我的课件"
 
   # 自定义参数
-  python pdf_watermark.py 课件.pdf --text "©某某机构|侵权必究" --alpha 0.15 --font-size 20
+  python pdf_watermark.py 课件.pdf --text "©你的名字｜保留所有权利" --alpha 0.15 --font-size 20
 
   # 输出命名：在源文件名后追加后缀（默认 _带水印），想加日期就自己输
   python pdf_watermark.py --dir "C:\\我的课件" --suffix _带水印_20260928
@@ -46,7 +46,7 @@ except ImportError:
 
 
 # ---------------- 默认参数 ----------------
-DEFAULT_TEXT = "©向上少年|侵权必究"
+DEFAULT_TEXT = "©HongBing｜保留所有权利"
 DEFAULT_FONT_SIZE = 18
 DEFAULT_ROTATE = 30
 DEFAULT_ALPHA = 0.10
@@ -243,10 +243,13 @@ def build_output_path(src: str, args) -> str:
 
     例如 src=第1课.pdf, suffix="_带水印" → 第1课_带水印.pdf。
     想加日期就自己把日期写进后缀，如 --suffix _带水印_20260928。
+
+    安全约束：后缀为空时回退到默认值，绝不输出与源文件相同的路径，
+    避免生成时把原文件直接覆盖掉。
     """
     folder = os.path.dirname(os.path.abspath(src))
     stem, ext = os.path.splitext(os.path.basename(src))
-    suffix = getattr(args, "suffix", "") or ""
+    suffix = getattr(args, "suffix", "_带水印") or "_带水印"
     return os.path.join(folder, f"{stem}{suffix}{ext}")
 
 

@@ -2,9 +2,9 @@
 #  PDF 批量加水印 · 发布版云端打包（Windows .exe + macOS .app）
 #  触发方式：
 #    1) 打 tag 并推送  →  自动构建并发布到 GitHub Release
-#         git tag v1.0.1
+#         git tag v1.2
 #         git push --tags
-#       同事去 Release 下载即可，双击即用、不联网、无需安装。
+#       用户去 Release 下载即可，双击即用、不联网、无需安装。
 #    2) 仓库 Actions 页手动 Run workflow  →  只出 Artifacts 供自测
 #
 #  说明：未签名的 .exe / .app 首次打开会被系统拦截
@@ -109,4 +109,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: release-files/*
+          body_path: CHANGELOG.md
           generate_release_notes: true
