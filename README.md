@@ -4,7 +4,7 @@
 
 [⬇️ 下载最新版](https://github.com/HongBing5/PDF-watermark/releases/latest) · [📖 使用说明](PDF批量加水印·使用说明.pdf) · [🐛 反馈问题](https://github.com/HongBing5/PDF-watermark/issues)
 
-当前版本：**v1.3** ｜ Windows 🪟 + macOS 🍎 ｜ MIT 开源协议
+当前版本：**v1.1**（首个正式版）｜ Windows 🪟 + macOS 🍎 ｜ MIT 开源协议
 
 ![界面预览](docs/screenshot.png)
 

@@ -561,7 +561,7 @@ footer { display: flex; align-items: center; gap: 12px; }
 const $ = id => document.getElementById(id);
 
 /* ---------- 版本与更新检查（GitHub Releases，Windows / Mac 共用同一套） ---------- */
-const APP_VER = "1.3";                      // 当前版本号（两段式 主.次）。改版本时：同步改 build_version.py 的 @VER@，并打 tag vX.X
+const APP_VER = "1.1";                      // 当前版本号（两段式 主.次）。改版本时：同步改 build_version.py 的 @VER@，并打 tag vX.X
 const UPDATE_REPO = "HongBing5/PDF-watermark";   // ← 你的 GitHub「用户名/仓库名」，更新提示才会生效
 function parseVer(v){ return (v || "").replace(/^v/, "").split(".").map(n => parseInt(n, 10) || 0); }
 function openExternal(url){
@@ -910,13 +910,14 @@ const bind = id => $(id).addEventListener("input", () => {
 });
 
 function drawContent(g, fg){
+  // 通用占位内容：仅用于无真实 PDF 时的预览示意，不夹带任何真实课件文字
   g.globalAlpha = 1; g.fillStyle = fg;
   g.font = "500 34px 'Microsoft YaHei'";
-  g.fillText("第 二 部 分 · 营 造 技 艺", 70, 110);
+  g.fillText("一 级 标 题", 70, 110);
   g.font = "18px 'Microsoft YaHei'";
   g.globalAlpha = 0.75;
-  ["斗拱是中国古建筑中特有的结构构件，", "由方形的木块（斗）和弓形的曲木（拱）",
-   "层层交错叠加而成，承担着承上启下、", "传递荷载的重要作用。"
+  ["文本内容文本内容文本内容文本内容，", "文本内容文本内容文本内容文本内容，",
+   "文本内容文本内容文本内容文本内容，", "文本内容文本内容文本内容文本内容。"
   ].forEach((t, i) => g.fillText(t, 70, 180 + i * 34));
   g.globalAlpha = 0.35;
   g.fillRect(640, 140, 250, 300);

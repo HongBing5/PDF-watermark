@@ -59,8 +59,8 @@ VSVersionInfo(
 FIELDS = {
     "@COMPANY@":   "©HB",
     "@DESC@":      "PDF 批量加水印 · 离线水印工具",
-    "@VER@":       "1.3",
-    "@VER_TUPLE@": "1, 3, 0, 0",
+    "@VER@":       "1.1",
+    "@VER_TUPLE@": "1, 1, 0, 0",
     "@COPY@":      "Copyright (c) 2026 HongBing. MIT License.",
     "@ORIG@":      "PDF批量加水印.exe",
     "@PROD@":      "PDF 批量加水印",
