@@ -118,7 +118,7 @@ def footer(canvas, doc):
     canvas.setFont("msyh", 8.5)
     canvas.setFillColor(GREY)
     canvas.drawString(18 * mm, 10.5 * mm,
-                      "PDF 批量加水印 v1.2  ·  Design by HongBing  ·  MIT License")
+                      "PDF 批量加水印 v1.3  ·  Design by HongBing  ·  MIT License")
     canvas.drawRightString(A4[0] - 18 * mm, 10.5 * mm, "第 %d 页" % doc.page)
     canvas.restoreState()
 

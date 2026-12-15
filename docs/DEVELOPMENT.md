@@ -141,12 +141,12 @@ PDF批量加水印.exe --selftest
 
 ## 发版标准动作
 
-版本号采用两段式 `v主.次`，例如 `v1.2`。
+版本号采用两段式 `v主.次`，例如 `v1.3`。
 
 每次发版必须同步两处：
 
-1. `watermark_app/ui.html` 中的 `const APP_VER = "1.2";`
-2. `watermark_app/build_version.py` 中 `FIELDS["@VER@"] = "1.2"`，并同步 `@VER_TUPLE@`
+1. `watermark_app/ui.html` 中的 `const APP_VER = "1.3";`
+2. `watermark_app/build_version.py` 中 `FIELDS["@VER@"] = "1.3"`，并同步 `@VER_TUPLE@`
 
 然后执行：
 
@@ -155,16 +155,18 @@ python watermark_app/build_version.py
 python watermark_app/build_manual.py
 
 git add -A
-git commit -m "release: v1.2"
+git commit -m "release: v1.3"
 git push origin main
 
-git tag -d v1.2 2>/dev/null || true
-git push origin :refs/tags/v1.2 2>/dev/null || true
-git tag v1.2
-git push origin v1.2
+git tag -d v1.3 2>/dev/null || true
+git push origin :refs/tags/v1.3 2>/dev/null || true
+git tag v1.3
+git push origin v1.3
 ```
 
 `release.yml` 会自动构建 Windows `.exe` 与 macOS `.app`，并上传到同名 GitHub Release。
+Release 介绍页正文来自 `docs/RELEASE_BODY.md`，发版前按需更新该文件；
+不要在 workflow 里打开 `generate_release_notes`，它会整段覆盖自定义正文。
 
 注意：
 

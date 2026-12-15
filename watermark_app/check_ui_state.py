@@ -21,6 +21,7 @@ function snap(tag){
     hasApi: HAS_API,                       // 无后端时应为 false，界面自动走 canvas 模拟
     theme: document.documentElement.dataset.theme,
     dots: document.querySelectorAll(".dot").length,
+    coffeeHref: $("coffeeBtn").href,
     files: FILES.length,
     selected: FILES.filter(function(f){ return f.sel; }).length,
     tags: Array.prototype.map.call(document.querySelectorAll("#fileList .tag"),
