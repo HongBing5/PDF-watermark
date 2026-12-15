@@ -171,9 +171,11 @@ Release 介绍页正文来自 `docs/RELEASE_BODY.md`，发版前按需更新该�
 注意：
 
 - tag 必须指向包含最新 `.github/workflows/release.yml` 的提交，否则云端会执行旧 workflow。
-- 本机推送 GitHub 走仓库级代理 `127.0.0.1:7897`。代理未开启时会出现 21 秒超时或 `schannel: failed to receive handshake`。
+- **正文兜底**：实测 `softprops/action-gh-release@v2` 配置 `body_path` + `generate_release_notes: false` 时仍可能建出空正文 Release。发版后务必用 API 检查并补齐：
+  `PATCH /repos/HongBing5/PDF-watermark/releases/{id}`，body 取 `docs/RELEASE_BODY.md` 内容。
+- 本机推送 GitHub 常遇到代理故障：`127.0.0.1:7897` 握手失败、直连 git 21 秒超时、系统代理的 CONNECT 被 502 拒。可用兜底方案：GitHub REST API 直接建 blob/tree/commit 并更新 `refs/heads/main` 与创建 tag（token 取自 `git credential fill`，用 `ProxyHandler({})` 直连 API）。之后本地 `git fetch origin main tag vX.X` + `git reset --soft <sha>` + `git reset --mixed HEAD` 同步。
 - 新仓库需要在网页端开启 Actions 权限：Settings → Actions → General → Allow all actions and reusable workflows。
-- 云端 Release 资产名中的中文在 API 返回里可能被转义显示，网页上正常，不代表文件损坏。
+- 云端 Release 资产名中的中文在 API 返回里可能被转成 ASCII 文件名（`PDF.exe`），但 `label` 保留中文，网页显示与下载正常，不代表文件损坏。
 
 ---
 
